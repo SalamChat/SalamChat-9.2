@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Каналы - SalamChat{% endblock %}
+
+{% block content %}
+<div class="channels-container">
+    <div class="channels-sidebar">
+        <div class="sidebar-header">
+            <h2>Каналы</h2>
+            <button id="create-channel-btn" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Создать канал
+            </button>
+        </div>
+        
+        <div class="channels-list" id="channels-list">
+            <!-- Список каналов будет загружен здесь -->
+        </div>
+        
+        <div class="my-channels">
+            <h4>Мои каналы</h4>
+            <div id="my-channels-list">
+                <!-- Подписанные каналы -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="channel-content">
+        <div id="channel-welcome" class="welcome-message">
+            <h3>Управление каналами</h3>
+            <p>Создавайте каналы и публикуйте контент для подписчиков</p>
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <span>Публикуйте сообщения для широкой аудитории</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users"></i>
+                    <span>Привлекайте подписчиков</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Анализируйте активность</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="channel-posts" style="display: none;">
+            <div class="channel-header">
+                <h3 id="channel-title"></h3>
+                <div class="channel-actions">
+                    <button id="subscribe-btn" class="btn btn-primary">Подписаться</button>
+                    <button id="unsubscribe-btn" class="btn btn-secondary" style="display: none;">Отписаться</button>
+                    <button id="new-post-btn" class="btn btn-success" style="display: none;">
+                        <i class="fas fa-plus"></i> Новая публикация
+                    </button>
+                </div>
+            </div>
+            
+            <div class="posts-container" id="posts-container">
+                <!-- Публикации канала -->
+            </div>
+        </div>
+        
+        <div id="channel-editor" style="display: none;">
+            <div class="editor-header">
+                <h3>Новая публикация</h3>
+                <p>в канале "<span id="current-channel-name"></span>"</p>
+            </div>
+            <div class="editor-body">
+                <textarea id="post-content" placeholder="Введите текст публикации..." rows="10" class="post-textarea"></textarea>
+                <div class="editor-actions">
+                    <button id="publish-post" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Опубликовать
+                    </button>
+                    <button id="cancel-post" class="btn btn-secondary">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно создания канала -->
+<div id="create-channel-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Создать новый канал</h3>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="channel-name">Название канала</label>
+                <input type="text" id="channel-name" class="form-input" placeholder="Введите название канала">
+            </div>
+            <div class="form-group">
+                <label for="channel-description">Описание (опционально)</label>
+                <textarea id="channel-description" class="form-input" placeholder="Описание канала" rows="3"></textarea>
+            </div>
+            <button id="confirm-create-channel" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Создать канал
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const USER_ID = {{ current_user.id }};
+    const USERNAME = "{{ current_user.username }}";
+</script>
+<script src="{{ url_for('static', filename='js/channels.js') }}"></script>
+{% endblock %}

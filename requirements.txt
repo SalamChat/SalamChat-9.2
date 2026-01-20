@@ -1,0 +1,16 @@
+Flask
+Flask-SocketIO
+Flask-SQLAlchemy
+Flask-Login
+Flask-Mail
+Flask-WTF
+email-validator
+Werkzeug
+cryptography
+Pillow
+python-dotenv
+gunicorn
+eventlet
+bcrypt
+WTForms
+psycopg2-binary

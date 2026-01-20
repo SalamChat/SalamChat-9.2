@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Видеозвонок - SalamChat{% endblock %}
+
+{% block content %}
+<div class="video-call-container">
+    <div class="call-header">
+        <div class="call-info">
+            <h2><i class="fas fa-video"></i> Видеозвонок</h2>
+            <div class="call-status">
+                <span id="call-status">Подключение...</span>
+                <span id="participant-count">Участников: 1</span>
+                <span id="call-duration">00:00</span>
+            </div>
+        </div>
+        <div class="call-actions">
+            <button id="invite-participants" class="btn btn-secondary">
+                <i class="fas fa-user-plus"></i> Пригласить
+            </button>
+        </div>
+    </div>
+    
+    <div class="video-container" id="video-container">
+        <div class="video-item local-video">
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div class="video-label">
+                <i class="fas fa-user"></i> Вы
+                <span class="video-status" id="local-status"></span>
+            </div>
+        </div>
+        <!-- Remote videos will be added here dynamically -->
+    </div>
+    
+    <div class="call-controls">
+        <button id="toggle-video" class="call-control-btn video-active" title="Выключить видео">
+            <i class="fas fa-video"></i>
+        </button>
+        <button id="toggle-audio" class="call-control-btn audio-active" title="Выключить микрофон">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <button id="toggle-screen" class="call-control-btn" title="Демонстрация экрана">
+            <i class="fas fa-desktop"></i>
+        </button>
+        <button id="end-call" class="call-control-btn end-call" title="Завершить звонок">
+            <i class="fas fa-phone-slash"></i>
+        </button>
+    </div>
+    
+    <div class="participants-panel">
+        <div class="participants-header">
+            <h4><i class="fas fa-users"></i> Участники</h4>
+            <span class="participants-count" id="participants-count">1</span>
+        </div>
+        <div class="participants-list" id="participants-list">
+            <div class="participant-item">
+                <i class="fas fa-user"></i>
+                <span>{{ current_user.username }} (Вы)</span>
+                <span class="participant-status online"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для приглашения -->
+<div id="invite-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Пригласить в звонок</h3>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p>Ссылка для приглашения:</p>
+            <input type="text" id="invite-link" class="form-input" readonly>
+            <div class="invite-actions">
+                <button id="copy-invite" class="btn btn-primary">
+                    <i class="fas fa-copy"></i> Копировать ссылку
+                </button>
+                <button id="share-invite" class="btn btn-secondary">
+                    <i class="fas fa-share"></i> Поделиться
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно настроек -->
+<div id="settings-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Настройки звонка</h3>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="settings-group">
+                <label>Камера:</label>
+                <select id="camera-select" class="form-input">
+                    <option value="">Выберите камеру...</option>
+                </select>
+            </div>
+            <div class="settings-group">
+                <label>Микрофон:</label>
+                <select id="microphone-select" class="form-input">
+                    <option value="">Выберите микрофон...</option>
+                </select>
+            </div>
+            <div class="settings-group">
+                <label>Динамики:</label>
+                <select id="speaker-select" class="form-input">
+                    <option value="">Выберите динамики...</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const CHAT_ID = {{ chat_id }};
+    const USER_ID = {{ current_user.id }};
+    const USERNAME = "{{ current_user.username }}";
+</script>
+<script src="{{ url_for('static', filename='js/video_call.js') }}"></script>
+{% endblock %}

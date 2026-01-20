@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}SalamChat{% endblock %}
+
+{% block content %}
+<div class="chat-app">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2 class="logo">SalamChat</h2>
+            <div class="user-menu">
+                <span class="username">{{ current_user.username }}</span>
+                <div class="dropdown">
+                    <button class="dropdown-btn"><i class="fas fa-chevron-down"></i></button>
+                    <div class="dropdown-content">
+                        <a href="#" id="create-chat"><i class="fas fa-plus"></i> Новый чат</a>
+                        <a href="#" id="create-group"><i class="fas fa-users"></i> Новая группа</a>
+                        <a href="#" id="create-channel"><i class="fas fa-broadcast-tower"></i> Новый канал</a>
+                        <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="search-chats" placeholder="Поиск чатов..." class="search-input">
+        </div>
+        
+        <div class="chat-list" id="chat-list">
+            <!-- Chats will be loaded here -->
+        </div>
+    </div>
+    
+    <!-- Main Chat Area -->
+    <div class="chat-area">
+        <div class="chat-header" id="chat-header">
+            <div class="welcome-message">
+                <h3>Добро пожаловать в SalamChat!</h3>
+                <p>Выберите чат для начала общения</p>
+            </div>
+        </div>
+        
+        <div class="messages-container" id="messages-container">
+            <div class="empty-state">
+                <i class="fas fa-comments"></i>
+                <p>Выберите чат чтобы начать общение</p>
+            </div>
+        </div>
+        
+        <div class="message-input-container" id="message-input-container" style="display: none;">
+            <div class="message-input-wrapper">
+                <button class="btn-attach" id="btn-attach">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <input type="file" id="file-input" style="display: none;" multiple>
+                
+                <div class="message-input">
+                    <textarea id="message-text" placeholder="Введите сообщение..." rows="1"></textarea>
+                </div>
+                
+                <button class="btn-send" id="btn-send">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+                
+                <button class="btn-call" id="btn-video-call" title="Видеозвонок">
+                    <i class="fas fa-video"></i>
+                </button>
+                
+                <button class="btn-call" id="btn-voice-call" title="Голосовой звонок">
+                    <i class="fas fa-phone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div id="create-chat-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Новый чат</h3>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <input type="text" id="chat-name" placeholder="Название чата" class="form-input">
+            <input type="text" id="user-email" placeholder="Email пользователя" class="form-input">
+            <button id="create-chat-btn" class="btn btn-primary">Создать чат</button>
+        </div>
+    </div>
+</div>
+
+<div id="call-modal" class="modal">
+    <div class="modal-content call-modal">
+        <div class="modal-header">
+            <h3 id="call-title">Входящий звонок</h3>
+        </div>
+        <div class="modal-body">
+            <p id="caller-name"></p>
+            <div class="call-buttons">
+                <button id="accept-call" class="btn btn-success">
+                    <i class="fas fa-phone"></i> Принять
+                </button>
+                <button id="decline-call" class="btn btn-danger">
+                    <i class="fas fa-phone-slash"></i> Отклонить
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const USER_ID = {{ current_user.id }};
+    const USERNAME = "{{ current_user.username }}";
+</script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/encryption.js') }}"></script>
+{% endblock %}
